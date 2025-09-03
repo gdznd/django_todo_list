@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Todo List</h1>
+
+    <!-- Add Item Form -->
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="item" class="form-control" placeholder="Add a new task">
+        <button type="submit" class="btn btn-success mt-2">Add</button>
+    </form>
+
+    <!-- Display Items -->
+    {% if all_items %}
+    <table class="table mt-3">
+        {% for things in all_items %}
+            <tr>
+                {% if things.completed %}
+                    <td><s>{{ things.item }}</s></td>
+                    <td><a href="{% url 'unstrike' things.id %}">Unstrike</a></td>
+                {% else %}
+                    <td>{{ things.item }}</td>
+                    <td><a href="{% url 'strike' things.id %}">Strike</a></td>
+                {% endif %}
+                <td><a href="{% url 'delete' things.id %}">Delete</a></td>
+            </tr>
+        {% endfor %}
+    </table>
+    {% endif %}
+{% endblock %}
